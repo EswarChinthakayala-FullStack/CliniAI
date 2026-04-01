@@ -1,0 +1,13 @@
+# Python/AI Service
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.env
+.venv/
+*.log
+model_cache/
+*.pt
+*.safetensors
+*.onnx

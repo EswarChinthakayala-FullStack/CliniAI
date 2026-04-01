@@ -1,0 +1,767 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/jetbrains-mono";
+@import "@fontsource-variable/nunito-sans";
+@import "@fontsource-variable/roboto";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ═══════════════════════════════════════════════════════════
+   CLINICAI — LYRA THEME (Supabase-inspired)
+   Primary:   Emerald  #10B981
+   Base:      Zinc     #09090b / #fafafa
+   Accents:   Black    #000000
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.147 0.004 49.3);
+
+  /* ── Card / surface ─────────────────────────── */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.147 0.004 49.3);
+  --card-hover: #f4f4f5;
+
+  /* ── Popover ────────────────────────────────── */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.3);
+
+  /* ── Primary (Emerald) ──────────────────────── */
+  --primary: oklch(0.508 0.118 165.612);
+  --primary-hover: #059669;
+  --primary-foreground: oklch(0.979 0.021 166.113);
+
+  /* ── Secondary (Zinc) ───────────────────────── */
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+
+  /* ── Muted surfaces ─────────────────────────── */
+  --muted: oklch(0.96 0.002 17.2);
+  --muted-foreground: oklch(0.547 0.021 43.1);
+
+  /* ── Accent ─────────────────────────────────── */
+  --accent: oklch(0.96 0.002 17.2);
+  --accent-foreground: oklch(0.214 0.009 43.1);
+
+  /* ── Borders / inputs ───────────────────────── */
+  --border: oklch(0.922 0.005 34.3);
+  --input: oklch(0.922 0.005 34.3);
+  --ring: oklch(0.714 0.014 41.2);
+
+  /* ── Radius scale ───────────────────────────── */
+  --radius: 0.625rem;
+
+  /* ── Status ─────────────────────────────────── */
+  --success: #10B981;
+  --success-foreground: #FFFFFF;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FFFFFF;
+  --warning: #f59e0b;
+  --warning-foreground: #FFFFFF;
+  --info: #3b82f6;
+  --info-foreground: #FFFFFF;
+
+  /* ── Urgency tiers ──────────────────────────── */
+  --emergency: #ef4444;
+  --emergency-bg: #fee2e2;
+  --emergency-foreground: #991b1b;
+
+  --urgent: #f59e0b;
+  --urgent-bg: #fef3c7;
+  --urgent-foreground: #92400e;
+
+  --routine: #10B981;
+  --routine-bg: #dcfce7;
+  --routine-foreground: #166534;
+
+  --selfcare: #3b82f6;
+  --selfcare-bg: #dbeafe;
+  --selfcare-foreground: #1e40af;
+
+  /* ── Scrollbar ──────────────────────────────── */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-thumb-hover: #10B981;
+  --scrollbar-size: 6px;
+  --chart-1: oklch(0.845 0.143 164.978);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.596 0.145 163.225);
+  --chart-4: oklch(0.508 0.118 165.612);
+  --chart-5: oklch(0.432 0.095 166.913);
+  --sidebar: oklch(0.986 0.002 67.8);
+  --sidebar-foreground: oklch(0.147 0.004 49.3);
+  --sidebar-primary: oklch(0.596 0.145 163.225);
+  --sidebar-primary-foreground: oklch(0.979 0.021 166.113);
+  --sidebar-accent: oklch(0.96 0.002 17.2);
+  --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
+  --sidebar-border: oklch(0.922 0.005 34.3);
+  --sidebar-ring: oklch(0.714 0.014 41.2);
+
+  /* ── Gateway Colors ── */
+  --gw-grid-color: rgba(0, 0, 0, 0.05);
+  --gw-glow-color: rgba(62, 207, 142, 0.12);
+}
+
+.dark {
+  --background: oklch(0.147 0.004 49.3);
+  --foreground: oklch(0.986 0.002 67.8);
+
+  /* ── Card / surface ─────────────────────────── */
+  --card: oklch(0.214 0.009 43.1);
+  --card-foreground: oklch(0.986 0.002 67.8);
+  --card-hover: #18181b;
+
+  /* ── Popover ────────────────────────────────── */
+  --popover: oklch(0.214 0.009 43.1);
+  --popover-foreground: oklch(0.986 0.002 67.8);
+
+  /* ── Primary (Emerald — unchanged) ──────────── */
+  --primary: oklch(0.432 0.095 166.913);
+  --primary-hover: #34d399;
+  --primary-foreground: oklch(0.979 0.021 166.113);
+
+  /* ── Secondary ──────────────────────────────── */
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  /* ── Muted surfaces ─────────────────────────── */
+  --muted: oklch(0.268 0.011 36.5);
+  --muted-foreground: oklch(0.714 0.014 41.2);
+
+  /* ── Accent ─────────────────────────────────── */
+  --accent: oklch(0.268 0.011 36.5);
+  --accent-foreground: oklch(0.986 0.002 67.8);
+
+  /* ── Borders / inputs ───────────────────────── */
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.547 0.021 43.1);
+
+  /* ── Status ─────────────────────────────────── */
+  --success: #10B981;
+  --success-foreground: #FFFFFF;
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: #FFFFFF;
+  --warning: #b45309;
+  --warning-foreground: #FFFFFF;
+  --info: #1d4ed8;
+  --info-foreground: #FFFFFF;
+
+  /* ── Urgency tiers ──────────────────────────── */
+  --emergency: #b91c1c;
+  --emergency-bg: rgba(185, 28, 28, 0.15);
+  --emergency-foreground: #fca5a5;
+
+  --urgent: #b45309;
+  --urgent-bg: rgba(180, 83, 9, 0.13);
+  --urgent-foreground: #fcd34d;
+
+  --routine: #065f46;
+  --routine-bg: rgba(6, 95, 70, 0.15);
+  --routine-foreground: #6ee7b7;
+
+  --selfcare: #1e3a8a;
+  --selfcare-bg: rgba(30, 58, 138, 0.15);
+  --selfcare-foreground: #93c5fd;
+
+  /* ── Scrollbar ──────────────────────────────── */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #27272a;
+  --scrollbar-thumb-hover: #10B981;
+  --scrollbar-size: 6px;
+  --chart-1: oklch(0.845 0.143 164.978);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.596 0.145 163.225);
+  --chart-4: oklch(0.508 0.118 165.612);
+  --chart-5: oklch(0.432 0.095 166.913);
+  --sidebar: oklch(0.214 0.009 43.1);
+  --sidebar-foreground: oklch(0.986 0.002 67.8);
+  --sidebar-primary: oklch(0.696 0.17 162.48);
+  --sidebar-primary-foreground: oklch(0.262 0.051 172.552);
+  --sidebar-accent: oklch(0.268 0.011 36.5);
+  --sidebar-accent-foreground: oklch(0.986 0.002 67.8);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.547 0.021 43.1);
+
+  /* ── Gateway Colors ── */
+  --gw-grid-color: rgba(255, 255, 255, 0.025);
+  --gw-glow-color: rgba(62, 207, 142, 0.08);
+}
+
+@theme inline {
+  /* ── Fonts ──────────────────────────────────── */
+  --font-sans: 'Roboto Variable', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* ── Colors ─────────────────────────────────── */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ── Urgency ────────────────────────────────── */
+  --color-emergency: var(--emergency);
+  --color-emergency-bg: var(--emergency-bg);
+  --color-emergency-foreground: var(--emergency-foreground);
+  --color-urgent: var(--urgent);
+  --color-urgent-bg: var(--urgent-bg);
+  --color-urgent-foreground: var(--urgent-foreground);
+  --color-routine: var(--routine);
+  --color-routine-bg: var(--routine-bg);
+  --color-routine-foreground: var(--routine-foreground);
+  --color-selfcare: var(--selfcare);
+  --color-selfcare-bg: var(--selfcare-bg);
+  --color-selfcare-foreground: var(--selfcare-foreground);
+
+  /* ── Success/Status ─────────────────────────── */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* ── Radius ─────────────────────────────────── */
+  --radius-sm: calc(var(--radius) * 0.7);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2.5);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply transition-colors duration-300 bg-background text-foreground;
+  }
+
+  /* ── Custom Scrollbar (Global) ──────────────── */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    opacity: 0.5;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+    background-clip: content-box;
+  }
+
+  /* Firefox support */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+@layer utilities {
+
+  /* ── Lyra Card Style ────────────────────────── */
+  .lyra-card {
+    @apply bg-card border border-border shadow-sm rounded transition-all duration-200;
+  }
+
+  .lyra-card:hover {
+    @apply border-muted-foreground/30 shadow-md;
+  }
+
+  /* ── Emerald Glow ───────────────────────────── */
+  .glow-emerald {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+  }
+
+  /* ── Modern Scrollbar classes ───────────────── */
+  .scroll-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent !important;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: var(--muted-foreground);
+    border-radius: 99px;
+    opacity: 0.5;
+  }
+
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+
+  /* ── Theme Backgrounds ──────────────────────── */
+  .grid-background {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+  }
+
+  .dark .grid-background {
+    opacity: 0.05;
+  }
+
+  .mesh-gradient {
+    background: radial-gradient(at 0% 0%, hsla(161, 84%, 37%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(161, 84%, 37%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(161, 84%, 37%, 0.1) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, hsla(161, 84%, 37%, 0.1) 0px, transparent 50%);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KEYFRAMES
+   ═══════════════════════════════════════════════════════════ */
+@keyframes pulse-emergency {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(231, 76, 60, 0);
+  }
+}
+
+@keyframes pulse-urgent {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba(243, 156, 18, 0);
+  }
+}
+
+@keyframes pulse-teal {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 206, 206, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(14, 206, 206, 0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-left {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes slide-right {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-slide-left {
+  animation: slide-left 2s linear infinite;
+}
+
+.animate-slide-right {
+  animation: slide-right 2s linear infinite;
+}
+
+/* Replace 'custom-scroll-container' with your specific class name */
+.custom-scroll-container {
+  /* Standard property for Firefox */
+  scrollbar-width: none;
+
+  /* Standard property for IE and Edge */
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Safari, and newer versions of Edge (WebKit/Blink) */
+.custom-scroll-container::-webkit-scrollbar {
+  display: none;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+
+
+
+.gw-root {
+  min-height: 100vh;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gw-grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--gw-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gw-grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gw-glow {
+  position: fixed;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 350px;
+  background: radial-gradient(ellipse, var(--gw-glow-color) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gw-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 860px;
+}
+
+.gw-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.gw-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.gw-logo-text {
+  font-family: 'Geist Mono', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.gw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(62, 207, 142, 0.08);
+  border: 0.5px solid rgba(62, 207, 142, 0.25);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #3ecf8e;
+  margin-bottom: 16px;
+  font-family: 'Geist Mono', monospace;
+}
+
+.gw-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ecf8e;
+}
+
+.gw-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.gw-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+.gw-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 780px;
+}
+
+@media (max-width: 640px) {
+  .gw-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gw-card {
+  background: #111;
+  border: 0.5px solid #1f1f1f;
+  border-radius: 10px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s, background 0.15s;
+  text-decoration: none;
+}
+
+.gw-card:hover {
+  border-color: #2a2a2a;
+  background: #161616;
+}
+
+.gw-card.featured {
+  border-color: rgba(62, 207, 142, 0.3);
+  background: rgba(62, 207, 142, 0.04);
+}
+
+.gw-card.featured:hover {
+  border-color: rgba(62, 207, 142, 0.5);
+  background: rgba(62, 207, 142, 0.07);
+}
+
+.gw-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.gw-icon-wrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #1a1a1a;
+  border: 0.5px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gw-icon-wrap.green {
+  background: rgba(62, 207, 142, 0.1);
+  border-color: rgba(62, 207, 142, 0.2);
+}
+
+.gw-arrow {
+  opacity: 0;
+  transition: opacity 0.15s, transform 0.15s;
+  color: #444;
+  font-size: 14px;
+}
+
+.gw-card:hover .gw-arrow {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+
+.gw-card-label {
+  font-size: 10px;
+  font-family: 'Geist Mono', monospace;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.gw-card-label.green {
+  color: #3ecf8e;
+}
+
+.gw-card-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #e5e5e5;
+  margin: 0 0 6px;
+}
+
+.gw-card-desc {
+  font-size: 13px;
+  color: #555;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.gw-btn {
+  width: 100%;
+  padding: 9px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: 0.5px solid #2a2a2a;
+  background: #1a1a1a;
+  color: #ccc;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.gw-btn:hover {
+  background: #222;
+  color: #fff;
+  border-color: #333;
+}
+
+.gw-btn.primary {
+  background: #3ecf8e;
+  border-color: #3ecf8e;
+  color: #0a2d1f;
+  font-weight: 600;
+}
+
+.gw-btn.primary:hover {
+  background: #4fd9a0;
+  border-color: #4fd9a0;
+}
+
+.gw-featured-pill {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(62, 207, 142, 0.12);
+  border: 0.5px solid rgba(62, 207, 142, 0.2);
+  border-radius: 100px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-family: 'Geist Mono', monospace;
+  color: #3ecf8e;
+}
+
+.gw-footer {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.gw-footer-item {
+  font-size: 11px;
+  font-family: 'Geist Mono', monospace;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gw-footer-link {
+  font-size: 11px;
+  font-family: 'Geist Mono', monospace;
+  color: #333;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.gw-footer-link:hover {
+  color: #3ecf8e;
+}
+
+.gw-divider {
+  width: 1px;
+  height: 12px;
+  background: #222;
+}

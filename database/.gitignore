@@ -1,0 +1,6 @@
+*.db
+*.sqlite3
+postgres-data/
+mysql-data/
+mongo-data/
+.env
